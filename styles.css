@@ -1336,3 +1336,134 @@ textarea.form-control {
     display: none;
   }
 }
+
+
+/* SCMS and KarateTech visitor guide */
+.scms-guide {
+  scroll-margin-top: 100px;
+}
+
+.scms-guide-panels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.scms-guide-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.scms-guide-panel figure {
+  width: 100%;
+}
+
+.scms-guide-panel img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: left center;
+  border-radius: var(--radius-sm);
+}
+
+.scms-guide-panel figcaption,
+.scms-guide-panel p,
+.scms-guide-flow p,
+.scms-guide-example {
+  color: var(--text-muted);
+}
+
+.scms-guide-panel figcaption {
+  margin-top: 8px;
+  font-size: 0.85rem;
+}
+
+.scms-guide-panel h3,
+.scms-guide-workflow h3,
+.scms-guide-flow h4 {
+  font-family: var(--font-heading);
+  line-height: 1.25;
+}
+
+.scms-guide-panel h3,
+.scms-guide-workflow h3 {
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+}
+
+.scms-guide-panel .btn {
+  margin-top: auto;
+}
+
+.scms-guide-workflow {
+  margin-top: 36px;
+}
+
+.scms-guide-flow {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 26px;
+  padding: 0;
+  margin: 18px 0;
+  list-style-position: inside;
+}
+
+.scms-guide-flow li {
+  position: relative;
+  padding: 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-top-color: var(--red-light);
+  border-radius: var(--radius-sm);
+}
+
+.scms-guide-flow li::marker {
+  color: var(--red-light);
+  font-weight: 800;
+}
+
+.scms-guide-flow li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 7px);
+  width: 10px;
+  height: 10px;
+  border-top: 2px solid var(--red-light);
+  border-right: 2px solid var(--red-light);
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.scms-guide-flow h4 {
+  display: inline;
+  font-size: 1.1rem;
+}
+
+.scms-guide-flow p {
+  margin-top: 8px;
+  font-size: 0.95rem;
+}
+
+.scms-guide-example {
+  padding: 12px 16px;
+  border-left: 2px solid var(--red-light);
+}
+
+.scms-guide-example strong {
+  margin-right: 0.5em;
+  color: var(--text-main);
+}
+
+@media (max-width: 760px) {
+  .scms-guide-panels,
+  .scms-guide-flow {
+    grid-template-columns: 1fr;
+  }
+
+  .scms-guide-flow li:not(:last-child)::after {
+    top: calc(100% + 7px);
+    left: 50%;
+    transform: translateX(-50%) rotate(135deg);
+  }
+}
